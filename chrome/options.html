@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Speak-master</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/extra.css">
+</head>
+<body class="page">
+    <div class="speakingrate">
+        <h3 data-i18n="optSectionSpeech"></h3>
+
+        <label>
+            <h3><span data-i18n="popupRate"></span> <span id="iwords">0</span> <span data-i18n="popupWpm"></span></h3>
+            <input id="irate" type="range" min="0.1" max="10" value="1" step="0.1">
+        </label>
+        <label>
+            <h3><span data-i18n="popupPitch"></span> <span id="pitch-value">4</span></h3>
+            <input id="pitch-range" type="range" min="0" max="8" value="4" step="0.1">
+        </label>
+        <label>
+            <h3><span data-i18n="popupVolume"></span> <span id="volume-value">100</span>%</h3>
+            <input id="volume-range" type="range" min="0" max="1" value="1" step="0.01">
+        </label>
+        <h3 data-i18n="popupVoice"></h3>
+        <select id="voices-select"></select>
+
+        <hr class="sep">
+
+        <h3 id="hl-title" data-i18n="popupHlColor"></h3>
+        <div id="hl-palette" class="palette" role="group" aria-labelledby="hl-title"></div>
+        <div class="color-row">
+            <label class="color-custom">
+                <input type="color" id="hl-custom" value="#2ecc71">
+                <span data-i18n="popupHlCustom"></span>
+            </label>
+            <span id="hl-sample" class="sample" data-i18n="popupHlSample"></span>
+            <button type="button" id="hl-reset" class="btn-small" data-i18n="popupHlReset"></button>
+        </div>
+
+        <h3 id="lt-title" data-i18n="popupLetterColor"></h3>
+        <div id="lt-palette" class="palette" role="group" aria-labelledby="lt-title"></div>
+        <div class="color-row">
+            <label class="color-custom">
+                <input type="color" id="lt-custom" value="#d13390">
+                <span data-i18n="popupHlCustom"></span>
+            </label>
+            <span id="lt-sample" class="sample" data-i18n="popupLetterSample"></span>
+            <button type="button" id="lt-reset" class="btn-small" data-i18n="popupHlReset"></button>
+        </div>
+
+        <hr class="sep">
+
+        <h3 data-i18n="optSectionReading"></h3>
+
+        <div class="toggle-group">
+            <label class="toggle-switch">
+                <input type="checkbox" id="toggle-button">
+                <span class="slider"></span>
+            </label>
+            <span class="toggle-label" data-i18n="toggleShowButton"></span>
+        </div>
+
+        <div class="toggle-group">
+            <label class="toggle-switch">
+                <input type="checkbox" id="toggle-extension">
+                <span class="slider"></span>
+            </label>
+            <span class="toggle-label" data-i18n="toggleEnable"></span>
+        </div>
+
+        <label class="check">
+            <input type="checkbox" id="auto-scroll">
+            <span data-i18n="popupAutoScroll"></span>
+        </label>
+
+        <label class="check">
+            <input type="checkbox" id="hover-read">
+            <span data-i18n="popupHoverRead"></span>
+        </label>
+
+        <hr class="sep">
+
+        <h3 data-i18n="popupPanelTitle"></h3>
+
+        <div class="toggle-group">
+            <label class="toggle-switch">
+                <input type="checkbox" id="toggle-panel">
+                <span class="slider"></span>
+            </label>
+            <span class="toggle-label" data-i18n="popupPanelShow"></span>
+        </div>
+
+        <label class="check">
+            <input type="checkbox" id="panel-reveal">
+            <span data-i18n="popupPanelReveal"></span>
+        </label>
+
+        <label class="check">
+            <input type="checkbox" id="panel-translucent">
+            <span data-i18n="popupPanelTranslucent"></span>
+        </label>
+
+        <h3 data-i18n="popupPanelCorner"></h3>
+        <select id="panel-corner"></select>
+
+        <hr class="sep">
+
+        <h3 data-i18n="popupShortcuts"></h3>
+        <ul id="shortcuts" class="shortcuts"></ul>
+        <p class="hint" data-i18n="popupNavHint"></p>
+        <button type="button" id="shortcuts-btn" class="btn-small btn-wide" data-i18n="popupShortcutsBtn"></button>
+    </div>
+
+    <script src="scripts/lib/voices.js"></script>
+    <script src="scripts/options.js"></script>
+</body>
+</html>

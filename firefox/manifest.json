@@ -1,0 +1,65 @@
+{
+   "manifest_version": 3,
+   "name": "Speak-master",
+   "version": "0.7.0",
+   "description": "__MSG_appDescription__",
+   "homepage_url": "https://github.com/Bondualf/Speak-master",
+   "default_locale": "ru",
+   "browser_specific_settings": {
+      "gecko": {
+         "id": "speak-master@bondualf.github.io",
+         "strict_min_version": "140.0",
+         "data_collection_permissions": {
+            "required": [ "none" ]
+         }
+      }
+   },
+   "icons": {
+      "16": "images/icon-16.png",
+      "128": "images/icon-128.png"
+   },
+   "action": {
+      "default_icon": {
+         "16": "images/icon-16.png",
+         "128": "images/icon-128.png"
+      },
+      "default_popup": "popup.html",
+      "default_title": "Speak-master"
+   },
+   "options_ui": {
+      "page": "options.html",
+      "open_in_tab": true
+   },
+   "background": {
+      "scripts": [ "scripts/background.js" ]
+   },
+   "content_scripts": [ {
+      "all_frames": true,
+      "match_about_blank": true,
+      "js": [
+         "scripts/lib/split.js",
+         "scripts/lib/collect.js",
+         "scripts/lib/tts.js",
+         "scripts/lib/repeat.js",
+         "scripts/lib/multisel.js",
+         "scripts/cscript.js"
+      ],
+      "matches": [
+         "http://*/*",
+         "https://*/*"
+      ],
+      "run_at": "document_end"
+   } ],
+   "permissions": [ "storage", "contextMenus", "scripting" ],
+   "host_permissions": [ "http://*/*", "https://*/*" ],
+   "commands": {
+      "stop-speech": {
+         "suggested_key": { "default": "Alt+Shift+S" },
+         "description": "__MSG_cmdStopSpeech__"
+      },
+      "read-selection": {
+         "suggested_key": { "default": "Alt+Shift+R" },
+         "description": "__MSG_cmdReadSelection__"
+      }
+   }
+}
