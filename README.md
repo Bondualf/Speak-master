@@ -1,142 +1,136 @@
 <p align="center">
-  <img src="assets/Banner.png" alt="Speak-master — чтение текста вслух с подсветкой слов и букв" width="100%">
+  <img src="assets/Banner.png" alt="Speak-master — text-to-speech with word and letter highlighting" width="100%">
 </p>
 
 # Speak-master
 
-Расширение для **Chrome** и **Firefox** (Manifest V3), которое читает текст страницы вслух и подсвечивает произносимое слово и букву. Читать можно блок под курсором, выделенный фрагмент или очередь из нескольких блоков и областей.
+A **Chrome** and **Firefox** (Manifest V3) extension that reads web page text aloud and highlights the active word and letter. It can read the block under your cursor, selected text, or a queue of blocks and regions.
 
-> **English:** a text-to-speech browser extension (Chrome / Firefox, MV3). Hover a paragraph, click the 🔊 button or press the middle mouse button — the text is read aloud with a moving word highlight, a letter-level highlight and a progress fill. Multi-block selection, a movable control panel and a settings page are included. The UI is in Russian and English.
+## Features
 
-## Возможности
+- **Inline read button.** Appears next to paragraphs, headings, list items, and other text blocks on hover. Hovering (0.4s) or clicking starts reading; clicking again while reading stops and resets state.
+- **Highlighting.** The current word gets a colored fill with a glow. Inside the word, a separate highlight marks the active letter (inverted color by default). A moving dashed border frames the block, a marker tracks the line, and progress fills on the button.
+- **Multi-block selection mode** (Alt+M). Collect blocks and custom regions into a queue, merge adjacent items into a single border, and remove items as they finish reading.
+- **Reading selected text.** Middle-click, shortcut, or context menu item. Selections spanning multiple blocks are read as one stream.
+- **Control panel** (Alt+J). Draggable with saved position: step through blocks, read, toggle selection mode, and open settings.
+- **Character counter.** Shows the character count next to the cursor while selecting text. Capped at 20,000 characters per run.
+- **Options page and popup.** Speech rate, pitch, volume, voice selection, word and letter highlight colors, and button and panel behavior.
+- **Site-specific rules.** Dedicated selectors for YouTube comments and notifications, RuTracker posts, Google search results, Qwen, and Ozon.
+- **UI languages:** English and Russian.
 
-- **Кнопка рядом с текстом.** Появляется при наведении на абзац, заголовок, пункт списка и другие блоки. Наведение (0,4 с) или клик запускает чтение, повторный клик останавливает и сбрасывает состояние.
-- **Подсветка.** Текущее слово заливается выбранным цветом со свечением. Внутри слова отдельной подложкой подсвечивается произносимая буква (по умолчанию инвертированный цвет). Блок обводится бегущей пунктирной рамкой, строка отмечается маркером, на кнопке заполняется прогресс.
-- **Режим выбора нескольких блоков** (Alt+M). Блоки и произвольные области собираются в очередь, соседние элементы объединяются в одну рамку, прочитанное убирается из списка.
-- **Чтение выделения.** Средняя кнопка мыши, горячая клавиша или пункт контекстного меню. Выделение через несколько блоков читается одним потоком.
-- **Панель управления** (Alt+J). Перемещаемая, с запоминанием позиции: переход по блокам, чтение, режим выбора, настройки.
-- **Счётчик символов.** При выделении показывает число символов рядом с курсором. Предел — 20 000 символов за один запуск.
-- **Страница настроек и popup.** Скорость, высота, громкость, голос, цвета подсветки слова и буквы, поведение кнопок и панели.
-- **Правила для сайтов.** Отдельные селекторы для комментариев и уведомлений YouTube, постов RuTracker, поисковой выдачи Google, Qwen и Ozon.
-- **Языки интерфейса:** русский и английский.
+## Installation
 
-## Установка
+The extension isn't published in browser stores yet. To install from source:
 
-Расширение пока не опубликовано в магазинах. Установка из исходников:
+### Chrome / Chromium / Edge / Brave (Chrome 105+)
 
-### Chrome / Chromium / Edge / Brave (Chrome 105 и новее)
+1. Open `chrome://extensions`.
+2. Turn on **Developer mode**.
+3. Click **Load unpacked** and select the `chrome` folder from this repository.
 
-1. Откройте `chrome://extensions`.
-2. Включите **Режим разработчика**.
-3. Нажмите **Загрузить распакованное расширение** и выберите каталог `chrome` из этого репозитория.
+### Firefox (140+)
 
-### Firefox (140 и новее)
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on** and select `firefox/manifest.json`.
 
-1. Откройте `about:debugging#/runtime/this-firefox`.
-2. Нажмите **Загрузить временное дополнение** и выберите файл `firefox/manifest.json`.
+Temporary add-ons are removed when Firefox closes. For permanent installation, sign the add-on via addons.mozilla.org. To lint and run with `web-ext`:
 
-Временное дополнение удаляется при перезапуске браузера. Для постоянной установки расширение нужно подписать через addons.mozilla.org. Проверка и запуск через web-ext:
-
-```
 npx web-ext lint --source-dir firefox
 npx web-ext run --source-dir firefox
-```
 
-После установки или обновления обновите открытые вкладки (F5): контент-скрипты подключаются при загрузке страницы.
+After installing or updating, reload open tabs (F5) so content scripts are injected on page load.
 
-## Управление
+## Controls
 
-### Мышь
+### Mouse
 
-| Действие | Результат |
+| Action | Result |
 | --- | --- |
-| Наведение на текстовый блок | Слева от блока появляется кнопка 🔊 |
-| Наведение на кнопку 🔊 (0,4 с) или клик | Чтение блока. Повторный клик во время чтения — стоп и сброс |
-| Колесо над кнопкой | Переход к соседнему блоку и сразу чтение |
-| Средняя кнопка | Читает выделение или блок под курсором, повторно — сброс. Ссылки (`<a href>`) не перехватываются |
-| Ctrl + ЛКМ | Добавляет блок в очередь или выделяет область протяжкой |
-| ПКМ + ЛКМ | То же. Клик по пустому месту включает и выключает режим выбора. Контекстное меню после жеста не появляется |
-| Shift + выделение | Добавляет выделенную область в очередь |
-| Колесо над панелью | Прокрутка вверх — ↑, вниз — ↓ |
-| Удержание ↑ / ↓ на панели | Автопереход с плавным ускорением и прокруткой |
-| Средняя кнопка на ↑ / ↓ | Первый или последний блок страницы |
+| Hover a text block | Shows the 🔊 button to the left of the block |
+| Hover 🔊 (0.4s) or click | Reads the block. Clicking again while reading stops and resets |
+| Scroll wheel over the button | Jumps to the adjacent block and starts reading right away |
+| Middle-click | Reads selected text or the block under the cursor; middle-clicking again resets. Links (`<a href>`) are not intercepted |
+| Ctrl + Left-click | Adds a block to the queue or selects a region by dragging |
+| Right-click + Left-click | Same as above. Clicking empty space toggles selection mode. Suppresses the context menu after the gesture |
+| Shift + text selection | Adds the selected region to the queue |
+| Scroll wheel over the panel | Scrolls up — ↑, down — ↓ |
+| Hold ↑ / ↓ on the panel | Auto-steps with smooth acceleration and scrolling |
+| Middle-click ↑ / ↓ | Jumps to the first or last block on the page |
 
-В режиме выбора кнопка рядом с блоком показывает значок ☰ и читает всю очередь.
+In selection mode, the button next to a block shows ☰ and reads the entire queue.
 
-### Клавиатура
+### Keyboard
 
-| Клавиши | Действие |
+| Keys | Action |
 | --- | --- |
-| Alt+↓ / Alt+↑ | Следующий / предыдущий блок |
-| Alt+Enter | Читать |
-| Esc | Остановить чтение и сбросить состояние |
-| Alt+M | Режим выбора нескольких блоков |
-| Alt+J | Показать или скрыть панель управления |
-| Пробел / Enter / Delete | В режиме выбора: добавить или убрать блок / читать / убрать блок |
-| Alt+R (Firefox: Alt+Shift+R) | Прочитать выделенное |
-| Alt+S (Firefox: Alt+Shift+S) | Остановить чтение |
+| Alt+↓ / Alt+↑ | Next / previous block |
+| Alt+Enter | Read |
+| Esc | Stop reading and reset state |
+| Alt+M | Multi-block selection mode |
+| Alt+J | Show or hide the control panel |
+| Space / Enter / Delete | In selection mode: add or remove block / read / remove block |
+| Alt+R (Firefox: Alt+Shift+R) | Read selection |
+| Alt+S (Firefox: Alt+Shift+S) | Stop reading |
 
-Сочетания Alt+R и Alt+S можно переназначить в настройках браузера (`chrome://extensions/shortcuts`). Остальные заданы в коде контент-скрипта.
+You can rebind Alt+R and Alt+S in browser shortcut settings (`chrome://extensions/shortcuts`). The other shortcuts are defined in the content script.
 
-## Настройки
+## Settings
 
-Открываются кнопкой ⚙ на панели, из popup или через пункт «Настройки» в меню значка расширения.
+Open from the ⚙ button on the panel, the popup, or **Options** in the extension's menu.
 
-- Скорость (0,1–10), высота голоса, громкость, выбор голоса.
-- Цвет подсветки слова (в том числе «Прозрачный») и цвет подсветки буквы (в том числе «Инвертированный»).
-- Показывать кнопку чтения, включить расширение, чтение при наведении, автопрокрутка во время чтения.
-- Панель управления: показывать, показывать только при наведении, полупрозрачность, угол экрана (положение можно перетащить за значок ✥).
+- Rate (0.1–10), pitch, volume, and voice selection.
+- Word highlight color (including "Transparent") and letter highlight color (including "Inverted").
+- Show read button, enable extension, read on hover, and auto-scroll while reading.
+- Control panel: visibility, show on hover only, opacity, and screen corner (drag the ✥ handle to reposition).
 
-## Архитектура
+## Architecture
 
-```
-chrome/                      готовое к загрузке расширение для Chrome
-firefox/                     готовое к загрузке расширение для Firefox
-  manifest.json              Chrome: service worker + chrome.tts; Firefox: event page + Web Speech API
-  popup.html, options.html   popup и страница настроек
-  styles/                    main.css, extra.css
-  _locales/ru, en/           строки интерфейса
-  scripts/
-    background.js            озвучка и очередь (Chrome), владелец речи (Firefox), меню, горячие клавиши
-    cscript.js               кнопка, подсветка, рамки, СКМ, навигация по блокам
-    popup.js, options.js     страницы расширения
-    lib/
-      collect.js             сбор текста из DOM и карта «позиция в тексте → текстовый узел»
-      split.js               нарезка текста на фрагменты по предложениям
-      multisel.js            очередь, жесты мыши, счётчик символов, панель управления
-      repeat.js              удержание кнопки с ускорением и средняя кнопка
-      voices.js              список голосов для popup и настроек
-      tts.js                 только Firefox: движок озвучки в контент-скрипте
-assets/Banner.png            баннер для README
-tools/pack.bat               упаковка обоих каталогов в zip (Windows)
-```
+chrome/                      ready-to-load Chrome extension
+firefox/                     ready-to-load Firefox extension
+manifest.json              Chrome: service worker + chrome.tts; Firefox: event page + Web Speech API
+popup.html, options.html   popup and options page
+styles/                    main.css, extra.css
+_locales/ru, en/           UI strings
+scripts/
+background.js            TTS and queue (Chrome), speech owner (Firefox), context menu, shortcuts
+cscript.js               button, highlights, borders, middle-click, block navigation
+popup.js, options.js     extension pages
+lib/
+collect.js             DOM text collection and "text offset -> text node" map
+split.js               sentence-based text chunking
+multisel.js            queue, mouse gestures, character counter, control panel
+repeat.js              hold-to-repeat with acceleration and middle-click
+voices.js              voice list for popup and options
+tts.js                 Firefox only: content-script speech engine
+assets/Banner.png            README banner
+tools/pack.bat               packs both directories into zip files (Windows)
 
-Слои:
+Layers:
 
-1. **Контент-скрипты** работают во всех фреймах. `cscript.js` отвечает за кнопку, подсветку и ввод, `multisel.js` за очередь и панель. Связь между ними идёт через объекты `SpeakMasterBridge` (команды) и `SpeakMasterHooks` (события).
-2. **Подсветка** строится без изменения DOM страницы: слово и области через CSS Custom Highlight API, свечение, букву, рамки и панель рисует оверлей в закрытом Shadow DOM.
-3. **Озвучка** в Chrome идёт через `chrome.tts` в service worker (с восстановлением очереди после его перезапуска), в Firefox через Web Speech API в контент-скрипте.
-4. **Настройки** хранятся в `storage.local`: объект `ui` (внешний вид и поведение) и ключи `rateValue`, `pitch`, `volume`, `voice`. Контент-скрипты подхватывают изменения через `storage.onChanged`.
+1. **Content scripts** run in all frames. `cscript.js` handles the button, highlights, and input; `multisel.js` handles the queue and panel. They communicate via `SpeakMasterBridge` (commands) and `SpeakMasterHooks` (events).
+2. **Highlights** avoid mutating page DOM: words and selections use the CSS Custom Highlight API, while the glow, active letter, borders, and panel render in an overlay inside a closed Shadow DOM.
+3. **Speech synthesis** uses `chrome.tts` in the Chrome service worker (with queue recovery across restarts) and the Web Speech API in the Firefox content script.
+4. **Settings** live in `storage.local`: a `ui` object (appearance and behavior) plus `rateValue`, `pitch`, `volume`, and `voice`. Content scripts pick up updates via `storage.onChanged`.
 
-Каталоги `chrome` и `firefox` содержат общие файлы в двух копиях. Отличаются только `manifest.json`, `scripts/background.js`, `scripts/cscript.js` и `scripts/lib/tts.js` (есть только в Firefox). При правке общего файла изменение нужно внести в оба каталога.
+`chrome` and `firefox` duplicate shared files. Only `manifest.json`, `scripts/background.js`, `scripts/cscript.js`, and `scripts/lib/tts.js` (Firefox only) differ. When editing a shared file, apply the change to both directories.
 
-## Упаковка
+## Packaging
 
-В Windows запустите `tools\pack.bat`: в каталоге `dist` появятся `speak-master-chrome.zip` и `speak-master-firefox.zip`.
+On Windows, run `tools\pack.bat` to generate `speak-master-chrome.zip` and `speak-master-firefox.zip` in `dist`.
 
-## Ограничения
+## Limitations
 
-- Скорость выше возможностей голоса недоступна: расширение не получает аудиопоток от системного синтезатора и не может ускорять его с сохранением тона.
-- За один запуск читается не более 20 000 символов. Длинный блок подгружается по ходу чтения.
-- События слов зависят от голоса. Если голос их не присылает, подсветка слова и буквы не работает, остаются рамка и прогресс.
-- Закрытые Shadow DOM страниц не читаются, выделение внутри них расширение не видит.
-- Служебные страницы браузера и магазинов расширений недоступны для контент-скриптов.
-- Пауза не поддерживается: чтение можно только остановить.
+- Rates above what the voice supports aren't available: the extension doesn't receive an audio stream from the system synthesizer and can't speed it up while preserving pitch.
+- Up to 20,000 characters are read per run. Long blocks load incrementally as reading progresses.
+- Word boundary events depend on the voice. If a voice doesn't emit them, word and letter highlighting won't run, leaving only the border and progress indicator.
+- Closed Shadow DOMs on pages aren't read, and selections inside them aren't visible to the extension.
+- Browser internal pages and extension stores block content scripts.
+- Pause isn't supported; reading can only be stopped.
 
-## Приватность
+## Privacy
 
-Расширение не собирает данные и само не отправляет сетевых запросов. Настройки хранятся локально в браузере. Облачные голоса (в списке помечены ☁) обрабатывают текст на стороне сервиса, который предоставляет голос; локальные (💻) работают на устройстве.
+The extension collects no data and makes no network requests on its own. Settings are stored locally in the browser. Cloud voices (marked ☁ in the list) process text on the voice provider's servers; local voices (💻) run on your device.
 
-## Лицензия
+## License
 
-MIT, см. файл [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
