@@ -20,23 +20,16 @@ A **Chrome** and **Firefox** (Manifest V3) extension that reads web page text al
 
 ## Installation
 
-The extension isn't published in browser stores yet. To install from source:
+### Firefox (Firefox 140+)
+* **Official Store:** Install directly from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/speak-master/).
+* **Manual install (`.xpi`):** Download the latest `.xpi` file from the [Releases](https://github.com/Bondualf/Speak-master/releases) page, open `about:addons` in Firefox, click the gear icon -> **Install Add-on From File...**, and select the downloaded file.
 
 ### Chrome / Chromium / Edge / Brave (Chrome 105+)
-
-1. Open `chrome://extensions`.
-2. Turn on **Developer mode**.
-3. Click **Load unpacked** and select the `chrome` folder from this repository.
-
-### Firefox (140+)
-
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on** and select `firefox/manifest.json`.
-
-Temporary add-ons are removed when Firefox closes. For permanent installation, sign the add-on via addons.mozilla.org. To lint and run with `web-ext`:
-
-npx web-ext lint --source-dir firefox
-npx web-ext run --source-dir firefox
+The Chrome version is not published in the Chrome Web Store yet. To install from source:
+1. Download or clone this repository.
+2. Open `chrome://extensions/` (or `brave://extensions/`, `edge://extensions/`).
+3. Enable **Developer mode** in the top right corner.
+4. Click **Load unpacked** and select the `chrome` folder.
 
 After installing or updating, reload open tabs (F5) so content scripts are injected on page load.
 
