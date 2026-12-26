@@ -2,7 +2,7 @@
   <img src="assets/image1.jpeg" alt="Speak-master screenshot 1" width="100%">
 </p>
 <p align="center">
-  <img src="assets/image2.jpeg" alt="Speak-master screenshot 2" width="100%">
+  <img src="assets/image2.jpg" alt="Speak-master screenshot 2" width="100%">
 </p>
 <p align="center">
   <img src="assets/image3.jpg" alt="Speak-master screenshot 3" width="100%">
