@@ -1,12 +1,13 @@
 <p align="center">
-  <img src="assets/Banner1.jpeg" alt="Speak-master — text-to-speech with word and letter highlighting" width="100%">
+  <img src="assets/image1.jpeg" alt="Speak-master screenshot 1" width="100%">
 </p>
 <p align="center">
-  <img src="assets/Banner2.jpeg" alt="Speak-master — text-to-speech with word and letter highlighting" width="100%">
+  <img src="assets/image2.jpeg" alt="Speak-master screenshot 2" width="100%">
 </p>
 <p align="center">
-  <img src="assets/Banner3.jpeg" alt="Speak-master — text-to-speech with word and letter highlighting" width="100%">
+  <img src="assets/image3.jpg" alt="Speak-master screenshot 3" width="100%">
 </p>
+
 
 # Speak-master
 
